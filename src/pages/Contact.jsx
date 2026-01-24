@@ -6,58 +6,34 @@ import {
 import FadeIn from '../components/FadeIn';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-
-  // Status can be: null, 'sending', 'success', 'error'
   const [status, setStatus] = useState(null); 
-
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
 
+    const formData = new FormData(e.target);
+    
+    // REPLACE THIS WITH YOUR ACTUAL KEY FROM WEB3FORMS
+    formData.append("access_key", "ea9992a7-5209-47f7-9a82-bae459f618c3");
+
     try {
-      // 🚀 LIVE SERVER CONNECTION
-      const response = await fetch('https://optirevhealthcare.com/api/contact', {
-        method: 'POST',
-        headers: { 
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formData)
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
       });
 
-      // Check if the response is actually JSON before parsing
-      const contentType = response.headers.get("content-type");
-      
-      if (contentType && contentType.indexOf("application/json") !== -1) {
-        const result = await response.json();
+      const data = await response.json();
 
-        if (response.ok) {
-          setStatus('success');
-          setFormData({ name: '', email: '', subject: '', message: '' }); // Clear form
-          console.log("Success:", result);
-        } else {
-          console.error("Server Error:", result);
-          setStatus('error');
-        }
+      if (data.success) {
+        setStatus('success');
+        e.target.reset();
       } else {
-        // This handles cases where the server returns HTML (like a 404 page)
-        const textError = await response.text();
-        console.error("Received non-JSON response from server. Check backend routing.");
+        console.log("Error", data);
         setStatus('error');
       }
-
     } catch (error) {
-      console.error("Network Error - Is the backend running?", error);
+      console.log("Network Error", error);
       setStatus('error');
     }
   };
@@ -66,7 +42,6 @@ const Contact = () => {
     <div className="bg-slate-50 min-h-screen pt-24 pb-12 px-6">
       <div className="max-w-7xl mx-auto">
         
-        {/* Header Section */}
         <FadeIn direction="down">
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-5xl font-black text-[#1e3a8a] mb-4">Get in Touch</h1>
@@ -78,7 +53,7 @@ const Contact = () => {
 
         <div className="grid lg:grid-cols-2 gap-12">
           
-          {/* LEFT SIDE: Contact Info Cards */}
+          {/* LEFT SIDE: Contact Info */}
           <div className="space-y-6">
             <FadeIn direction="right" delay={0.1}>
               <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 flex items-start gap-6 hover:shadow-md transition-shadow">
@@ -120,19 +95,6 @@ const Contact = () => {
                 </div>
               </div>
             </FadeIn>
-
-            <FadeIn direction="right" delay={0.4}>
-              <div className="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-100 flex items-start gap-6 hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 bg-[#14b8a6]/10 text-[#14b8a6] rounded-xl flex items-center justify-center shrink-0">
-                  <Clock size={24} />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold text-[#1e3a8a] mb-1">Working Hours</h3>
-                  <p className="text-slate-500 text-sm">Mon - Fri: 24 Hours</p>
-                  <p className="text-slate-500 text-sm">Sat - Sun: Emergency Support</p>
-                </div>
-              </div>
-            </FadeIn>
           </div>
 
           {/* RIGHT SIDE: Contact Form */}
@@ -149,8 +111,6 @@ const Contact = () => {
                     <input 
                       type="text" 
                       name="name"
-                      value={formData.name}
-                      onChange={handleChange}
                       required
                       className="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-[#14b8a6] transition-all outline-none"
                       placeholder="John Doe"
@@ -161,8 +121,6 @@ const Contact = () => {
                     <input 
                       type="email" 
                       name="email"
-                      value={formData.email}
-                      onChange={handleChange}
                       required
                       className="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-[#14b8a6] transition-all outline-none"
                       placeholder="john@clinic.com"
@@ -175,11 +133,9 @@ const Contact = () => {
                   <input 
                     type="text" 
                     name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
                     required
                     className="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-[#14b8a6] transition-all outline-none"
-                    placeholder="Billing Inquiry / IT Support"
+                    placeholder="Billing Inquiry"
                   />
                 </div>
 
@@ -187,8 +143,6 @@ const Contact = () => {
                   <label className="text-sm font-bold text-slate-700 ml-2">Message</label>
                   <textarea 
                     name="message"
-                    value={formData.message}
-                    onChange={handleChange}
                     required
                     rows="5"
                     className="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none focus:ring-2 focus:ring-[#14b8a6] transition-all outline-none resize-none"
@@ -208,15 +162,14 @@ const Contact = () => {
                   )}
                 </button>
 
-                {/* Status Messages */}
                 {status === 'success' && (
-                  <div className="flex items-center gap-2 text-green-600 bg-green-50 p-4 rounded-xl animate-in fade-in slide-in-from-bottom-4">
-                    <CheckCircle2 size={20} /> Message sent successfully! We'll reply shortly.
+                  <div className="flex items-center gap-2 text-green-600 bg-green-50 p-4 rounded-xl">
+                    <CheckCircle2 size={20} /> Message sent successfully!
                   </div>
                 )}
                 {status === 'error' && (
-                  <div className="flex items-center gap-2 text-red-600 bg-red-50 p-4 rounded-xl animate-in fade-in slide-in-from-bottom-4">
-                    <AlertCircle size={20} /> Failed to send. Please check your connection.
+                  <div className="flex items-center gap-2 text-red-600 bg-red-50 p-4 rounded-xl">
+                    <AlertCircle size={20} /> Error sending message.
                   </div>
                 )}
               </form>
