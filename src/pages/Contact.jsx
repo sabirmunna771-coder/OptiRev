@@ -25,23 +25,37 @@ const Contact = () => {
     setStatus('sending');
 
     try {
-      // 🚀 LOCALHOST CONNECTION
-      // Connects to your backend/server.js running on Port 5000
+      // 🚀 LIVE SERVER CONNECTION
       const response = await fetch('https://optirevhealthcare.com/api/contact', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(formData)
-});
-      const result = await response.json();
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
 
-      if (response.ok) {
-        setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' }); // Clear form
-        console.log("Success:", result);
+      // Check if the response is actually JSON before parsing
+      const contentType = response.headers.get("content-type");
+      
+      if (contentType && contentType.indexOf("application/json") !== -1) {
+        const result = await response.json();
+
+        if (response.ok) {
+          setStatus('success');
+          setFormData({ name: '', email: '', subject: '', message: '' }); // Clear form
+          console.log("Success:", result);
+        } else {
+          console.error("Server Error:", result);
+          setStatus('error');
+        }
       } else {
-        console.error("Server Error:", result);
+        // This handles cases where the server returns HTML (like a 404 page)
+        const textError = await response.text();
+        console.error("Received non-JSON response from server. Check backend routing.");
         setStatus('error');
       }
+
     } catch (error) {
       console.error("Network Error - Is the backend running?", error);
       setStatus('error');

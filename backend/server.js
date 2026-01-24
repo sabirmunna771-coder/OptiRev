@@ -5,7 +5,7 @@ const cors = require('cors');
 
 const app = express();
 
-// 1. Updated CORS: Allows both localhost and your live domain
+// 1. Updated CORS: Allows both your local testing and live production domains
 app.use(cors({ 
   origin: [
     'http://localhost:3000', 
@@ -18,7 +18,7 @@ app.use(cors({
 app.use(express.json());
 
 // 2. Configure Hostinger SMTP 
-// Using Port 465/Secure:true is standard for live Hostinger environments
+// Standard configuration for Hostinger using Port 465
 const transporter = nodemailer.createTransport({
   host: "smtp.hostinger.com",
   port: 465,
@@ -28,13 +28,12 @@ const transporter = nodemailer.createTransport({
     pass: "OptiRev@79256", 
   },
   tls: {
+    // This ensures local and remote certificate differences don't block the email
     rejectUnauthorized: false 
   }
 });
 
-// 3. The API Route (Updated for Hostinger Compatibility)
-// We listen to both '/contact' and '/api/contact' because Hostinger's 
-// Node.js Setup often strips the '/api' prefix from the URL.
+// 3. Updated Route: Listens to BOTH paths to prevent 404
 app.post(['/contact', '/api/contact'], async (req, res) => {
   const { name, email, subject, message } = req.body;
 
@@ -46,15 +45,18 @@ app.post(['/contact', '/api/contact'], async (req, res) => {
       replyTo: email,
       subject: `New Inquiry: ${subject}`,
       html: `
-        <h3>New Message from OptiRev Website</h3>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <p><strong>Message:</strong><br/>${message}</p>
+        <div style="font-family: sans-serif; padding: 20px; color: #1e3a8a;">
+          <h2 style="color: #14b8a6;">New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${name}</p>
+          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Subject:</strong> ${subject}</p>
+          <hr style="border: 0; border-top: 1px solid #eee;" />
+          <p><strong>Message:</strong></p>
+          <p style="white-space: pre-wrap;">${message}</p>
+        </div>
       `,
     });
     
-    console.log("Email sent successfully to contact@optirevhealthcare.com");
     res.status(200).json({ success: true, message: "Email Sent Successfully" });
   } catch (error) {
     console.error("Error sending email:", error);
@@ -63,6 +65,6 @@ app.post(['/contact', '/api/contact'], async (req, res) => {
 });
 
 // 4. Start the Server
-// For Hostinger, the port is often assigned automatically, but 5000 works for local
+// Use Hostinger's environment port if available, otherwise 5000
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Backend Server running on port ${PORT}`));
