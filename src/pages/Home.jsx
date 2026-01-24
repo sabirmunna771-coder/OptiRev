@@ -10,7 +10,10 @@ import {
   Activity,
   HeartPulse, 
   XCircle,
-  TrendingUp
+  TrendingUp,
+  Lock,       // Added for Trust Section
+  Award,      // Added for Trust Section
+  FileCheck   // Added for Trust Section
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -140,7 +143,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 4. NEW: SPECIALTY EXPERTISE (Billing Focus) */}
+      {/* 4. SPECIALTY EXPERTISE */}
       <section className="py-24 px-8 bg-slate-50">
         <div className="max-w-7xl mx-auto">
           <FadeIn direction="down">
@@ -168,7 +171,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5. NEW: TECH ADVANTAGE (IT Focus) */}
+      {/* 5. TECH ADVANTAGE */}
       <section className="py-32 px-8 bg-[#1e3a8a] relative overflow-hidden">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center relative z-10">
           <FadeIn direction="right">
@@ -198,7 +201,61 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 6. NEW: COST OF INACTION (Comparison) */}
+      {/* 6. NEW: TRUST & COMPLIANCE SECTION */}
+      <section className="py-24 px-8 bg-slate-50">
+        <div className="max-w-7xl mx-auto">
+          <FadeIn direction="up">
+            <div className="text-center mb-16">
+              <div className="inline-flex items-center gap-2 bg-[#1e3a8a]/5 border border-[#1e3a8a]/10 px-4 py-2 rounded-full mb-6">
+                 <ShieldCheck size={16} className="text-[#1e3a8a]" />
+                 <span className="text-[#1e3a8a] text-xs font-bold uppercase tracking-widest">Bank-Grade Security</span>
+              </div>
+              <h2 className="text-4xl font-bold text-[#1e3a8a] mb-6">Uncompromised Compliance</h2>
+              <p className="text-slate-500 max-w-2xl mx-auto">
+                Your data security is non-negotiable. We adhere to the strictest US healthcare standards 
+                to protect your practice and your patients.
+              </p>
+            </div>
+          </FadeIn>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { 
+                title: "HIPAA Compliant", 
+                desc: "Full adherence to Privacy & Security Rules with end-to-end AES-256 encryption.", 
+                icon: <Lock className="text-white" size={24} /> 
+              },
+              { 
+                title: "AAPC Certified", 
+                desc: "Our billing specialists hold active CPC and CPB certifications.", 
+                icon: <Award className="text-white" size={24} /> 
+              },
+              { 
+                title: "SOC-2 Type II", 
+                desc: "Regular third-party audits ensuring maximum data integrity and availability.", 
+                icon: <ShieldCheck className="text-white" size={24} /> 
+              },
+              { 
+                title: "Clean Coding", 
+                desc: "Rigorous multi-tier reviews to prevent fraud and ensure audit readiness.", 
+                icon: <FileCheck className="text-white" size={24} /> 
+              }
+            ].map((item, i) => (
+              <FadeIn key={i} delay={i * 0.1}>
+                <div className="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all group h-full">
+                  <div className="w-14 h-14 bg-[#14b8a6] rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-[#14b8a6]/20 group-hover:scale-110 transition-transform">
+                    {item.icon}
+                  </div>
+                  <h4 className="text-xl font-bold text-[#1e3a8a] mb-3">{item.title}</h4>
+                  <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. COST OF INACTION */}
       <section className="py-24 px-8 bg-white">
         <div className="max-w-5xl mx-auto">
           <FadeIn direction="up">
@@ -229,7 +286,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 7. PROCESS VISUALIZATION */}
+      {/* 8. PROCESS VISUALIZATION */}
       <section className="py-32 bg-slate-50 border-y">
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
           <FadeIn direction="right">
@@ -259,7 +316,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 8. FINAL CTA */}
+      {/* 9. FINAL CTA */}
       <section className="py-24 px-6">
         <FadeIn direction="up">
           <div className="max-w-6xl mx-auto bg-[#1e3a8a] rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden group">
