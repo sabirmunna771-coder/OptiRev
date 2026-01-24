@@ -27,12 +27,11 @@ const Contact = () => {
     try {
       // 🚀 LOCALHOST CONNECTION
       // Connects to your backend/server.js running on Port 5000
-      const response = await fetch('http://localhost:5000/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      });
-
+      const response = await fetch('https://optirevhealthcare.com/api/contact', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(formData)
+});
       const result = await response.json();
 
       if (response.ok) {
