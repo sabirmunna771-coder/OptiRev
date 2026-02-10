@@ -109,7 +109,7 @@ const Footer = () => {
                   </div>
                   <div>
                     <p className="text-slate-500 text-xs uppercase font-bold">Email Us</p>
-                    <p className="text-slate-200 font-bold">info@optirevhealthcare.com</p>
+                    <p className="text-slate-200 font-bold">contact@optirevhealthcare.com</p>
                   </div>
                 </div>
               </div>
