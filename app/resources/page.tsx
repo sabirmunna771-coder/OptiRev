@@ -6,7 +6,7 @@ import { PageHero, CtaBand } from "@/components/ui";
 export const metadata = pageMeta("Medical Billing Resources for Practice Owners", "Practical guides for US practice owners and managers: denials, AR aging, credentialing, and switching billing companies.", "/resources");
 export default function Resources() {
   return (<>
-    <PageHero eyebrow="Resources" title="Guides for practice owners & managers" text="Plain-language, practical guidance on the revenue cycle — written for US doctors, clinic owners, and practice managers." />
+    <PageHero eyebrow="Resources" title="Guides for practice owners & managers" text="Practical guides on denials, AR aging, credentialing, and switching billing companies. Written in plain language for US doctors, clinic owners, and practice managers." />
     <section className="mx-auto max-w-7xl px-4 py-16 grid sm:grid-cols-2 gap-6">
       {articles.map(a => (
         <Link key={a.slug} href={`/resources/${a.slug}`} className="rounded-3xl border p-7 bg-white hover:shadow-lg transition group">

@@ -1,8 +1,8 @@
 import { pageMeta } from "@/lib/seo";
-import { PageHero, CheckList, CtaBand } from "@/components/ui";
+import { PageHero, CheckList, CtaBand, TypicalMonth } from "@/components/ui";
 export const metadata = pageMeta("Why OptiRev Healthcare", "Why US practices choose OptiRev: work inside your existing EHR, named account manager, transparent KPI reporting, BAA-first free AR review.", "/why-optirev");
 const rows: [string, string, string, string][] = [
-  ["Keep your existing EHR", "Yes — no forced migration", "Often requires their software", "Varies"],
+  ["Keep your existing EHR", "Yes. No forced migration", "Often requires their software", "Varies"],
   ["Named account manager", "Yes", "Support queue", "Varies"],
   ["Transparent monthly KPI report", "Yes, reviewed with you", "Dashboard access", "Basic reports"],
   ["Credentialing + eligibility + billing", "One team", "Add-on modules", "Often separate"],
@@ -11,12 +11,12 @@ const rows: [string, string, string, string][] = [
 ];
 export default function Why() {
   return (<>
-    <PageHero eyebrow="Why OptiRev" title="Built for independent US practices" text="Software-bundle vendors sell you a new system. Low-cost billing mills sell you a headline rate. OptiRev gives you an accountable team inside the system you already use, with reporting you can actually read." />
+    <PageHero eyebrow="Why OptiRev" title="Built for independent US practices" text="Software vendors want to sell you a new system. Cheap billing mills want to sell you a headline rate. We would rather work in the system you already use, with a named account manager and a monthly report that a busy practice owner can actually read." />
     <section className="mx-auto max-w-7xl px-4 py-16 grid lg:grid-cols-2 gap-12">
       <div><h2 className="text-2xl font-bold text-deep mb-5">What you get</h2>
-        <CheckList items={["Work inside your existing EHR/PM — no forced migration", "Named account manager who knows your practice", "Monthly KPI report: first-pass acceptance, denials, days in AR, net collections", "Eligibility, coding, billing, denials, AR, and credentialing under one roof", "BAA signed before any data access; named logins, role-based permissions", "Free AR & Aging Review before any commitment"]} /></div>
+        <CheckList items={["Work inside your existing EHR/PM. No forced migration, no retraining your front desk", "Named account manager who knows your practice", "Monthly KPI report: first-pass acceptance, denials, days in AR, net collections", "Eligibility, coding, billing, denials, AR, and credentialing with one team, so nothing falls between vendors", "BAA signed before any data access; named logins, role-based permissions", "Free AR & Aging Review before any commitment"]} /></div>
       <div><h2 className="text-2xl font-bold text-deep mb-5">KPIs we report every month</h2>
-        <CheckList items={["First-pass acceptance rate — claims accepted without rejection", "Clean claim rate — claims needing no correction", "Denial rate by reason code, payer, and provider", "Days in accounts receivable — how long revenue stays uncollected", "Net collection rate — collected vs contractually collectible", "AR aging buckets with 90+ day focus list"]} /></div>
+        <CheckList items={["First-pass acceptance rate: claims accepted without rejection", "Clean claim rate: claims that needed no correction", "Denial rate by reason code, payer, and provider", "Days in accounts receivable: how long revenue stays uncollected", "Net collection rate: collected versus what contracts say you should collect", "AR aging buckets with 90+ day focus list"]} /></div>
     </section>
     <section className="mx-auto max-w-7xl px-4 pb-16 overflow-x-auto">
       <h2 className="text-2xl font-bold text-deep mb-6">How OptiRev compares</h2>
@@ -32,6 +32,7 @@ export default function Why() {
           </tr>))}</tbody>
       </table>
     </section>
+    <TypicalMonth />
     <CtaBand />
   </>);
 }

@@ -11,7 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Medical Billing Services for US Practices | OptiRev Healthcare", template: "%s | OptiRev Healthcare" },
-  description: "Medical billing, coding, credentialing and revenue cycle management for US doctors and clinics — inside your existing EHR, with transparent KPI reporting and a free AR & Aging Review.",
+  description: "Medical billing, coding, credentialing and revenue cycle management for US doctors and clinics, inside your existing EHR, with a named account manager and a free AR & Aging Review.",
   icons: { icon: "/images/optirev-logo.svg", apple: "/images/optirev-logo.svg" },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {

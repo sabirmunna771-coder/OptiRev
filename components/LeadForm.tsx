@@ -23,7 +23,7 @@ export default function LeadForm({ source }: { source: string }) {
       if (!res.ok) throw new Error("failed");
       router.push("/thank-you");
     } catch {
-      setFailed("Something went wrong. Please email contact@optirevhealthcare.com and we will respond.");
+      setFailed("Something went wrong on our end. Please email contact@optirevhealthcare.com and we will reply within one business day.");
     } finally { setSending(false); }
   }
   const field = "w-full rounded-lg border px-3 py-2.5 bg-white";
@@ -66,6 +66,7 @@ export default function LeadForm({ source }: { source: string }) {
       </label>{err("consent")}
       <p className="text-sm font-medium text-red-700 bg-red-50 rounded-lg px-3 py-2">Please do not submit patient information (PHI) through this form.</p>
       {failed && <p className="text-sm text-red-600" role="alert">{failed}</p>}
+      <p className="text-sm text-slate-600">We reply within one business day, Monday to Friday during US business hours.</p>
       <button disabled={sending} className="w-full rounded-full bg-teal-brand px-6 py-3.5 font-semibold text-white hover:bg-navy transition disabled:opacity-60">
         {sending ? "Sending…" : "Request My Free AR & Aging Review"}
       </button>

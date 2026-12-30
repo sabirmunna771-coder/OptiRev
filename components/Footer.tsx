@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { services, specialties, CONTACT_EMAIL } from "@/lib/content";
+import { services, specialties, CONTACT_EMAIL, BUSINESS_HOURS } from "@/lib/content";
 export default function Footer() {
   return (
     <footer className="bg-deep text-slate-200 mt-0">
@@ -9,8 +9,9 @@ export default function Footer() {
           <span className="inline-block bg-white rounded-xl px-3 py-2">
             <Image src="/images/optirev-logo.svg" alt="OptiRev Healthcare logo" width={214} height={103} className="h-14 w-auto" />
           </span>
-          <p className="mt-4 text-sm leading-6">Medical billing, coding, credentialing and revenue cycle management for US doctors and clinics — inside your existing EHR, with transparent monthly KPI reporting.</p>
+          <p className="mt-4 text-sm leading-6">Billing, coding, credentialing, and AR follow-up for US doctors and clinics. We work in your existing EHR and review the numbers with you every month.</p>
           <p className="mt-3 text-sm"><a className="hover:text-teal-brand" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p className="mt-2 text-sm">{BUSINESS_HOURS}. We reply within one business day.</p>
         </div>
         <nav aria-label="Services"><h3 className="font-semibold text-white mb-3">Services</h3><ul className="space-y-2 text-sm">
           {services.map(s => <li key={s.slug}><Link className="hover:text-teal-brand" href={`/services/${s.slug}`}>{s.name}</Link></li>)}

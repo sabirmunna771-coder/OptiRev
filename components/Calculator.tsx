@@ -8,7 +8,7 @@ export default function Calculator() {
   return (
     <div className="rounded-3xl border bg-white p-6 shadow-sm">
       <h3 className="text-xl font-bold text-deep">Model your billing fee</h3>
-      <p className="text-sm text-slate-500 mt-1">Illustrative calculator — enter a rate to model your fee. Your OptiRev rate is confirmed in writing after your free review.</p>
+      <p className="text-sm text-slate-500 mt-1">Illustrative calculator. Enter a rate to model your fee. Your OptiRev rate is confirmed in writing after your free review.</p>
       <label className="block mt-6 font-medium" htmlFor="collections">Monthly collections: {fmt(collections)}</label>
       <input id="collections" type="range" min={10000} max={500000} step={5000} value={collections}
         onChange={e => setCollections(Number(e.target.value))} className="w-full accent-teal-500" />

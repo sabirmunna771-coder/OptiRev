@@ -6,7 +6,7 @@ import { PageHero, CtaBand } from "@/components/ui";
 export const metadata = pageMeta("Specialty Medical Billing", "Specialty-focused medical billing for US practices: family medicine, cardiology, orthopedics, behavioral health, pediatrics, surgery, urgent care and more.", "/specialties");
 export default function Specialties() {
   return (<>
-    <PageHero eyebrow="Specialties" title="Billing that understands your specialty" text="Every specialty has its own coding rules, authorization patterns, and denial causes. Our workflows adapt to yours." />
+    <PageHero eyebrow="Specialties" title="Billing that understands your specialty" text="Cardiology does not deny for the same reasons pediatrics does. Coding rules, authorization habits, and payer quirks differ by specialty, so our workflows do too." />
     <section className="mx-auto max-w-7xl px-4 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {specialties.map(s => (
         <Link key={s.slug} href={`/specialties/${s.slug}`} className="rounded-3xl border p-6 hover:shadow-lg transition group bg-white">

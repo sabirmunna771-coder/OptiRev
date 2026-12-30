@@ -22,7 +22,7 @@ export default async function SpecialtyPage({ params }: { params: Promise<{ slug
     <section className="bg-mist"><div className="mx-auto max-w-7xl px-4 py-14">
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Specialties", path: "/specialties" }, { name: s.name, path: `/specialties/${s.slug}` }]} />
       <h1 className="text-4xl sm:text-5xl font-bold text-deep">{s.name} Medical Billing</h1>
-      <p className="mt-4 text-lg text-slate-600 max-w-3xl leading-8">{s.focus} OptiRev supports {s.name.toLowerCase()} practices across the USA with eligibility verification, coding review, clean claim submission, denial management, and AR follow-up — inside your existing EHR.</p>
+      <p className="mt-4 text-lg text-slate-600 max-w-3xl leading-8">{s.focus} OptiRev supports {s.name.toLowerCase()} practices across the USA with eligibility verification, coding review, clean claim submission, denial management, and AR follow-up, inside your existing EHR.</p>
       <Link href="/free-ar-review" className="mt-8 inline-block rounded-full bg-teal-brand px-7 py-3.5 font-semibold text-white hover:bg-navy transition">Get a Free AR &amp; Aging Review</Link>
     </div></section>
     <section className="mx-auto max-w-7xl px-4 py-16 grid lg:grid-cols-3 gap-12">
@@ -35,7 +35,7 @@ export default async function SpecialtyPage({ params }: { params: Promise<{ slug
         <div className="rounded-3xl bg-mist p-6"><h2 className="font-bold text-deep mb-4">Services for your practice</h2>
           <ul className="space-y-2">{services.slice(0, 5).map(r => <li key={r.slug}><Link href={`/services/${r.slug}`} className="text-navy font-medium hover:text-teal-brand">{r.name}</Link></li>)}</ul></div>
         <div className="rounded-3xl border p-6"><h2 className="font-bold text-deep mb-3">Monthly KPI reporting</h2>
-          <p className="text-sm text-slate-600 leading-6">First-pass acceptance, denial rate by reason, days in AR, and net collection rate — reviewed with your named account manager.</p></div>
+          <p className="text-sm text-slate-600 leading-6">First-pass acceptance, denial rate by reason, days in AR, and net collection rate, reviewed with your named account manager.</p></div>
       </aside>
     </section>
     <CtaBand />

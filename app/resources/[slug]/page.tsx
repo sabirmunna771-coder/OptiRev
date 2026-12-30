@@ -31,7 +31,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       ))}
       <div className="mt-14 rounded-3xl bg-mist p-7">
         <h2 className="font-bold text-deep">Want this looked at for your practice?</h2>
-        <p className="mt-2 text-slate-600">Start with a complimentary AR &amp; Aging Review — BAA first, read-only, no obligation.</p>
+        <p className="mt-2 text-slate-600">Start with a complimentary AR &amp; Aging Review, BAA first, read-only, no obligation.</p>
         <Link href="/free-ar-review" className="mt-4 inline-block rounded-full bg-teal-brand px-6 py-3 font-semibold text-white hover:bg-navy transition">Get My Free Review</Link>
       </div>
       <h2 className="mt-14 text-2xl font-bold text-deep">More resources</h2>
