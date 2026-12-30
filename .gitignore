@@ -1,12 +1,8 @@
-# Dependencies
-node_modules
-/backend/node_modules
-/node_modules
-
-# Environment variables
+node_modules/
+.next/
+out/
+.env*.local
 .env
-/backend/.env
-
-# Build outputs
-build
-dist
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
